@@ -2,8 +2,8 @@
 
 Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style inventory editor for Dash Market / Yappr shop owners on Dash Platform **testnet**.
 
-- Grid columns: Item Name, SKU, Link, Price, Quantity, Value, Cost, Margin, Wanted Stock, Variance, Notes (plus Status).
-- Click a column header to sort high → low, and click again for low → high.
+- Grid columns: Status (Active/Paused + delete), Item Name, SKU, Link, Price, Quantity, Value, Cost, Margin, Wanted Stock, Variance, Notes.
+- Click a column header to sort items high → low, and click again for low → high. Variants inside an item always stay in their order on Dash.
 - Items with variants expand and collapse, as in the mobile app.
 - Price, SKU, quantity, Active/Paused and delete come from the storefront contracts (v12 and v11-beta). You push edits to Dash with **Save to Dash**.
 - Link, Cost, Wanted Stock and Notes are stored only on your computer, in `~/.local/share/dash-market-inventory/<identity>-<shop>.csv`.
@@ -17,8 +17,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.0-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.0-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.1-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.1-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -28,7 +28,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.0-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.1-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
