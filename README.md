@@ -11,7 +11,7 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 - Items with variants show Price, Quantity and Value on the item row. Cost, Margin, Wanted Stock and Variance are set per variant.
 - Price and Cost accept `.99`, `$.99`, `0.99` or `5.`.
 - The top of the window shows Total Inventory Value. Below it are search boxes for item name and SKU.
-- Sign in with DashPay ("Sign in with Dash" QR code) or an identity key. You can also view any shop read-only.
+- Sign in with DashPay or an identity key. You can also view any shop read-only. The "Sign in with Dash" QR code and **Copy sign-in link** carry DashPay's App Connect link, `dashpay://connect?v=2&n=t&r=…`. Scan it with a DashPay testnet build that handles `dashpay://connect` (11.9.2 or newer).
 - Keys are encrypted with your system keyring. Without a keyring they are kept in memory only.
 
 ## Install
@@ -19,8 +19,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.2-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.2-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.3-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.3-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -30,7 +30,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.2-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.3-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
