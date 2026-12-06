@@ -38,3 +38,7 @@ sudo apt install ./dash-market-inventory-0.1.8-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
+
+## License
+
+Released under the MIT License, see [LICENSE](LICENSE).
