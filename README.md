@@ -8,7 +8,7 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 - The first image of each listing appears as a 22-pixel thumbnail in front of the item name. Hold the cursor over it to see it at three times that size. Rows stay the same height. Items with no image show a small empty square so names stay lined up. A variant row shows its own image only if the listing has one for that variant.
 - Price, SKU, quantity, Active/Paused and delete come from the storefront contracts (v12 and v11-beta). You push edits to Dash with **Save to Dash**.
 - Link, Cost, Wanted Stock and Notes are stored only on your computer, in `~/.local/share/dash-market-inventory/<identity>-<shop>.csv`.
-- **Link** sets a row's quantity from another SKU, for example `RED-5 * 2` or `BOX10/10`. A linked row's Value is $0, because its stock is already counted on the source item.
+- **Link** sets a row's quantity from another SKU, for example `RED-5 * 2` or `BOX10/10`. A linked row's Value is $0, because its stock is already counted on the source item. Links stay in that local file when you use Reload (Reload refreshes listings from Dash; it does not throw away local links). Quantity changes that come from a link still show as unsaved until you Save to Dash. **Discard** is available whenever unsaved changes exist, including ones that come from links: it reverts unsaved Dash edits and removes links added since the last load or Save to Dash, and it writes that to the local file so they do not come back after Reload.
 - Items with variants show Price, Quantity and Value on the item row. Quantity is the total of variants that are not linked; a variant whose quantity comes from a working link is left out, because that stock is already counted on its source row. A link that is broken still counts in the total. Value is the sum of the variant values (a working link counts as $0). Cost, Margin, Wanted Stock and Variance are set per variant.
 - Price and Cost accept `.99`, `$.99`, `0.99` or `5.`.
 - The top of the window shows Total Inventory Value. Below it are search boxes for item name and SKU.
@@ -20,8 +20,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.5-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.5-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.6-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.6-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -31,7 +31,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.5-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.6-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
