@@ -9,7 +9,7 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 - Price, SKU, quantity, Active/Paused and delete come from the storefront contracts (v12 and v11-beta). You push edits to Dash with **Save to Dash**.
 - Link, Cost, Wanted Stock and Notes are stored only on your computer, in `~/.local/share/dash-market-inventory/<identity>-<shop>.csv`.
 - **Link** sets a row's quantity from another SKU, for example `RED-5 * 2` or `BOX10/10`. A linked row's Value is $0, because its stock is already counted on the source item.
-- Items with variants show Price, Quantity and Value on the item row. Cost, Margin, Wanted Stock and Variance are set per variant.
+- Items with variants show Price, Quantity and Value on the item row. Quantity is the total of variants that are not linked; a variant whose quantity comes from a working link is left out, because that stock is already counted on its source row. A link that is broken still counts in the total. Value is the sum of the variant values (a working link counts as $0). Cost, Margin, Wanted Stock and Variance are set per variant.
 - Price and Cost accept `.99`, `$.99`, `0.99` or `5.`.
 - The top of the window shows Total Inventory Value. Below it are search boxes for item name and SKU.
 - Sign in with DashPay or an identity key. You can also view any shop read-only. The "Sign in with Dash" QR code and **Copy sign-in link** carry DashPay's App Connect link, `dashpay://connect?v=2&n=t&r=…`. Scan it with a DashPay testnet build that handles `dashpay://connect` (11.9.2 or newer).
@@ -20,8 +20,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.4-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.4-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.5-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.5-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -31,7 +31,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.4-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.5-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
