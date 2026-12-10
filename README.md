@@ -23,13 +23,16 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 - Sign in with DashPay or an identity key. You can also view any shop read-only. The "Sign in with Dash" QR code and **Copy sign-in link** carry DashPay's App Connect link, `dashpay://connect?v=2&n=t&r=…`. Scan it with a DashPay testnet build that handles `dashpay://connect` (11.9.2 or newer).
 - Keys are encrypted with your system keyring. Without a keyring they are kept in memory only.
 
+- **File → Save As…** (Ctrl+Shift+S) saves a copy of **everything currently in the client** as a CSV: every listing and variant, on Dash or staged by an import, with unsaved edits applied. It uses the Dash Market import template columns (Item Name, Price, Currency, Quantity, SKU, Item SKU, Group, Option1 Name, Option1 Value, …, Category, Tags, Weight, Description, Status, Image1) and adds Link, Cost, Cost Adj, Wanted Stock, Notes and Doc ID. The Import ▾ → Dash Market file reads it back, including those extra columns (they are optional). Listings marked for deletion are left out. The working local file stays where it is.
+- **The working local file now follows the shop on Dash.** After the shop loads, rows in `~/.local/share/dash-market-inventory/<identity>-<shop>.csv` whose listing is no longer in the shop (deleted on Dash) are **moved to an archive file** `<identity>-<shop>.orphaned-local-data.csv` in the same folder, not deleted, and the footer says how many rows were moved, with a **Show archive** link. Every listing and variant that is on Dash gets a row in the working file, so it is no longer missing live listings. Rows of listings staged by an import are left alone.
+
 ## Install
 
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.11-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.11-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.12-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.12-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -39,7 +42,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.11-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.12-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
