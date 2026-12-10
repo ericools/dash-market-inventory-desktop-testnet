@@ -18,6 +18,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 - Items with variants show Price, Quantity and Value on the item row. Quantity is the total of variants that are not linked; a variant whose quantity comes from a working link is left out, because that stock is already counted on its source row. A link that is broken still counts in the total. Value is the sum of the variant values (a working link counts as $0). Cost, Margin, Wanted Stock and Variance are set per variant.
 - Price and Cost accept `.99`, `$.99`, `0.99` or `5.`.
 - The top of the window shows Total Inventory Value. Below it are search boxes for item name and SKU.
+- **Import.** An **Import ▾** button after the SKU search box offers **Dash Market file (.csv)** and **Etsy export (.csv)**; each opens a file picker and then a **preview** where nothing has changed yet. The preview lists new items and items whose SKU already exists, with warnings and errors per row and a checkbox to include or leave out each row. **SKU decides what exists**: every item SKU and variant SKU in the file is compared (ignoring case) with the shop's listings and variants, including unsaved SKU edits and rows staged by an earlier import. A title match alone never counts. For each SKU that already exists, the preview shows the existing item next to the incoming values and asks **Skip** (the default) or **Overwrite**, with **Skip all** and **Overwrite all**; Import waits until every included conflict has a choice. Overwrite sets status, SKU, price, stock and per-variant price, stock and SKU from the file (variants matched by SKU, then by name); the existing description, category, tags, weight, images, title and variant structure are left alone, and the preview says so. Rows with no matching SKU become **new listings**. Importing only **stages** changes on this computer: new rows get a dashed outline and a New badge, edits to existing items show as unsaved, and nothing reaches Dash until **Save to Dash** (which now also creates new listings). **Discard** removes staged rows. Staged rows are remembered across restarts like other unsaved changes.
+- **Etsy imports never bring in images** (Etsy doesn't allow hot-linking); add images to those listings separately. Variants are the cartesian product of the VARIATION values; the listing price is used for every variant; Etsy's listing-level quantity is not spread over variants. SKUs are matched to variants by their value (for example `Single Piece` ↔ `1`, `10 Pack` ↔ `10`), never by position; a SKU that can't be placed confidently is left blank and flagged in the preview. Prices keep the file's currency (no conversion). New Etsy listings are created Paused unless you choose Active in the preview.
 - Sign in with DashPay or an identity key. You can also view any shop read-only. The "Sign in with Dash" QR code and **Copy sign-in link** carry DashPay's App Connect link, `dashpay://connect?v=2&n=t&r=…`. Scan it with a DashPay testnet build that handles `dashpay://connect` (11.9.2 or newer).
 - Keys are encrypted with your system keyring. Without a keyring they are kept in memory only.
 
@@ -26,8 +28,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.10-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.10-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.11-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.11-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -37,7 +39,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.10-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.11-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
