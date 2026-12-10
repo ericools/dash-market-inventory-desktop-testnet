@@ -12,6 +12,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 - **Link** sets a row's quantity from another SKU, for example `RED-5 * 2` or `BOX10/10`. A linked row's Value is $0, because its stock is already counted on the source item. Links stay in that local file when you use Reload (Reload refreshes listings from Dash; it does not throw away local links). Quantity changes that come from a link still show as unsaved until you Save to Dash. **Discard** reverts unsaved Dash edits and removes any link whose computed quantity differs from the Dash quantity, then writes the local file so those links do not come back after Reload. Links whose quantity already matches Dash (for example after a successful Save) are kept. Cost, Wanted Stock and Notes are kept.
 - **Linked cost.** A working Link also fills the row's **Cost**. For `*` and `/`, the cost uses the opposite of the quantity operator: `SRC * 3` makes Quantity = source × 3 and Cost = the source row's Cost ÷ 3; `SRC / 10` makes Quantity = source ÷ 10 and Cost = the source Cost × 10. Chains use each intermediate row's linked (and adjusted) cost. `+ N` and `- N` stay the same: they add or subtract N currency units (`SRC + 3` adds $3.00). The Cost cell shows 🔗, becomes read-only, and Margin follows it. Hover for the math. Money is rounded to the cent (half up), not floored like Quantity, and a result below zero shows $0.00. If the source row has no Cost, the linked row has none either (nothing is invented). A broken link or a loop leaves your own Cost in place and editable. The Cost you typed stays in the CSV and returns when you remove the link. Linked costs are calculated live and never written to the CSV.
 - **Adjust a linked cost.** A small ± button next to a linked Cost opens a popover where you can add a **Plus ($)** amount, a **Minus ($)** amount, or a **Percent** (including a negative percent, e.g. -10% or +15%). The adjustment is applied after the link math, shown in the cell (for example `🔗 $12.40 (+15%)`), and stored in the local CSV's `cost_adj` column. Older CSV files without that column still load. Clearing the adjustment removes it. It only changes Cost while a working link is filling that cell; if you remove the link, your typed cost comes back and the saved adjustment is kept in the file, then applied again if you put the link back.
+- **Delete pending.** Clicking the bin icon marks a listing for deletion on this computer only. The Status pill then says **Delete pending** (with a dashed outline) and an **Undo** button appears in the Item Name cell, next to the listing's name and badges, where it is fully visible. The footer says how many deletes are pending and that they reach Dash only when you use **Save to Dash**. **Discard** reverts pending deletes, and so does Undo. Reload keeps them, like other pending edits. If a Save to Dash doesn't confirm a delete, the row shows **Delete failed** with the reason, plus **Retry** (opens Save to Dash again) and **Undo**.
+- **History change types.** Every History entry, both saves from this app and changes imported from Dash, shows what kind of change it was on the collapsed row: Created, Deleted, Quantity, Price, SKU, Status, Title, Variants, Images or Other. If an entry has one kind of change, the row shows the label and a short detail (for example `Quantity 5 → 3`) and has no disclosure triangle. If it has several kinds, the row shows a chip for each and keeps the triangle to open the full details. Created and Deleted rows have no triangle unless there is something else to show (for example an error on a failed save). Versions that can't be compared get no type label.
 - **History.** The History screen lists the saves made from this app. **Load history from Dash** adds every earlier change to this shop's listings that Dash Platform has on record, and **Show imported changes** turns them on or off (your choice is remembered). Changes that match a save recorded on this computer (same transaction, or same listing and version) are highlighted as made from this app. Dash Platform itself keeps only the current version of each listing, so the earlier versions come from the Dash Platform Explorer, a third-party service (`testnet.platform-explorer.pshenmic.dev`, read-only requests). It cannot say which app made a change, so changes from the website, a phone or another computer are listed but not highlighted. Versions the service is missing are reported, never guessed.
 - Items with variants show Price, Quantity and Value on the item row. Quantity is the total of variants that are not linked; a variant whose quantity comes from a working link is left out, because that stock is already counted on its source row. A link that is broken still counts in the total. Value is the sum of the variant values (a working link counts as $0). Cost, Margin, Wanted Stock and Variance are set per variant.
 - Price and Cost accept `.99`, `$.99`, `0.99` or `5.`.
@@ -24,8 +26,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.9-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.9-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.10-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.10-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -35,7 +37,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.9-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.10-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
