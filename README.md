@@ -32,8 +32,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.15-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.15-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.16-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.16-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -43,7 +43,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.15-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.16-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
@@ -51,6 +51,18 @@ Download from the Releases page. Testnet only. Saving publishes document updates
 ## License
 
 Released under the MIT License, see [LICENSE](LICENSE).
+
+## What's new in v0.1.16-testnet
+
+This release fixes the window freezing after a crash, and makes those crashes easier to look into. In v0.1.14 a crash of the window's renderer (the part that draws the app) left the window frozen and blank, and Linux then spent about five minutes writing a multi-gigabyte core dump.
+
+- **Newer Electron.** The app now uses Electron 45.7.0 instead of 45.6.1. It has the same Chromium (156) but includes backported fixes for bugs in V8, the JavaScript engine, that could crash a renderer. The likely cause of the reported crashes is one of those bugs; the full explanation is in the release notes.
+- **Recovery after a crash.** If the window's renderer stops, the app writes the reason and exit code to `~/.local/share/dash-market-inventory/crash-log.txt` and reloads the window by itself, within a few seconds. A yellow banner then says what happened and where the log is. Your unsaved Dash edits and local columns (Link, Cost, Wanted Stock, Notes) are kept, because they are saved on this computer as you edit. If it stops a third time within 2 minutes, the app does not keep reloading. It asks whether to **Reload** or **Quit**. Crashes of other processes (GPU, network) are logged too.
+- **Not responding.** If the window stops responding, the app logs it and offers **Wait** or **Reload**.
+- **Crash reports stay on your computer.** Small crash dumps are saved in the app's data folder (`~/.config/Dash Market Inventory/Crashpad`) and are never uploaded.
+- **Safer mode after a crash.** After a renderer crash, the window runs without V8's Maglev compiler, which reduces the chance of the same kind of crash happening again. The banner says "Running in safe JIT mode". The app starts in this mode for 7 days after a crash. `DMI_JS_FLAGS=--no-maglev` turns it on always.
+- **No more multi-minute freeze from core dumps.** The app sets its processes' core-dump limit to 1 byte, so Linux does not write a multi-gigabyte core dump if a process crashes. Set `DMI_ALLOW_CORE_DUMPS=1` to allow core dumps again.
+- **Less leftover memory.** Listings read from Dash are freed as soon as they have been copied, instead of waiting for the next garbage collection. Memory checks over 60 reloads with searches, expanding and edits showed no leak: the JavaScript heap stayed around 9 MB, and nothing grew while idle.
 
 ## What's new in v0.1.15-testnet
 
