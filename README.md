@@ -31,8 +31,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.12-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.12-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.13-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.13-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -42,7 +42,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.12-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.13-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
@@ -50,3 +50,11 @@ Download from the Releases page. Testnet only. Saving publishes document updates
 ## License
 
 Released under the MIT License, see [LICENSE](LICENSE).
+
+## What's new in v0.1.13-testnet
+
+- **Local fields work on staged rows.** Link, Cost, Cost Adj (the ± button on a linked cost), Wanted Stock and Notes can now be edited on listings that an import staged but that are not on Dash yet: single items, variants, and the main row of an item with variants. The data is stored under the staged listing's stable local id (`new:…`) in the same working file as the other local data, `~/.local/share/dash-market-inventory/<identity>-<shop>.csv`, so it survives reloads and app restarts. Rows keyed by a `new:` id are never treated as orphans.
+- Margin, Variance, linked quantity and linked cost work on staged rows, and links between staged rows and live rows work in both directions. After a successful Save to Dash, the data moves to the new document id as before.
+- **Discard** and removing a staged row also remove the local data entered on those staged rows. The Discard confirmation says so.
+- **Save As** now writes an extra last column, **Item Notes**, which holds the notes of the main row of an item with variants. The importer reads it back. The earlier columns are unchanged.
+
