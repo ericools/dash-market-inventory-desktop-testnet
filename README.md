@@ -31,8 +31,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.13-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.13-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.14-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.14-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -42,7 +42,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.13-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.14-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
@@ -50,6 +50,13 @@ Download from the Releases page. Testnet only. Saving publishes document updates
 ## License
 
 Released under the MIT License, see [LICENSE](LICENSE).
+
+## What's new in v0.1.14-testnet
+
+- **Fast with thousands of rows.** The grid now builds only the rows near the visible area. With the large Etsy import (306 listings, about 5,000 variants) focusing a cell, typing and committing each take well under a tenth of a second, where each key used to take about half a second and Expand all about four seconds.
+- **Row highlight.** The whole row is highlighted while any of its cells is focused or being edited.
+- **Select cells like a spreadsheet.** Click and drag to select a block of cells (the grid scrolls while you drag near the edge), or use Shift+click and Shift+arrow keys. **Ctrl+C** copies the block as tab-separated text, **Ctrl+V** pastes tab-separated or multi-line text starting at the active cell (filling down and across), and one value pasted into a block fills every selected cell. **Delete** clears the editable cells. Read-only and calculated cells are skipped, and a notice says how many. Pasted values are checked per column (links, money such as `.99`, whole numbers). Every paste or clear is one step: **Ctrl+Z** or the **Undo** button in the footer undoes it, and Discard still reverts everything. It works on rows from Dash and staged rows, inside variant groups, and with sorting and filtering applied.
+- **Copy and paste fixes.** Copying in a cell with nothing selected now copies the whole cell (before, nothing was copied and an older clipboard was pasted). Paste inserts exactly the system clipboard text. A cell with an error stays editable with the error in its tooltip. Clicking a locked red Quantity cell jumps to the row's Link cell.
 
 ## What's new in v0.1.13-testnet
 
