@@ -17,7 +17,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 - **History.** The History screen lists the saves made from this app. **Load history from Dash** adds every earlier change to this shop's listings that Dash Platform has on record, and **Show imported changes** turns them on or off (your choice is remembered). Changes that match a save recorded on this computer (same transaction, or same listing and version) are highlighted as made from this app. Dash Platform itself keeps only the current version of each listing, so the earlier versions come from the Dash Platform Explorer, a third-party service (`testnet.platform-explorer.pshenmic.dev`, read-only requests). It cannot say which app made a change, so changes from the website, a phone or another computer are listed but not highlighted. Versions the service is missing are reported, never guessed.
 - Items with variants show Price, Quantity and Value on the item row. Quantity is the total of variants that are not linked; a variant whose quantity comes from a working link is left out, because that stock is already counted on its source row. A link that is broken still counts in the total. Value is the sum of the variant values (a working link counts as $0). Cost, Margin, Wanted Stock and Variance are set per variant.
 - Price and Cost accept `.99`, `$.99`, `0.99` or `5.`.
-- The top of the window shows Total Inventory Value. Below it are search boxes for item name and SKU.
+- The top of the window shows **Total Inventory Value** and, right beside it, **Total Inventory Cost**. Below them are search boxes for item name and SKU.
+- **Delete a single variant.** Hold the cursor over a variant row and use **Delete variant** (the listing's own bin icon deletes the whole listing). The variant is marked **Variant delete** with an **Undo** button until you use Save to Dash; the other variants stay. See "What's new in v0.1.15-testnet".
 - **Import.** An **Import ▾** button after the SKU search box offers **Dash Market file (.csv)** and **Etsy export (.csv)**; each opens a file picker and then a **preview** where nothing has changed yet. The preview lists new items and items whose SKU already exists, with warnings and errors per row and a checkbox to include or leave out each row. **SKU decides what exists**: every item SKU and variant SKU in the file is compared (ignoring case) with the shop's listings and variants, including unsaved SKU edits and rows staged by an earlier import. A title match alone never counts. For each SKU that already exists, the preview shows the existing item next to the incoming values and asks **Skip** (the default) or **Overwrite**, with **Skip all** and **Overwrite all**; Import waits until every included conflict has a choice. Overwrite sets status, SKU, price, stock and per-variant price, stock and SKU from the file (variants matched by SKU, then by name); the existing description, category, tags, weight, images, title and variant structure are left alone, and the preview says so. Rows with no matching SKU become **new listings**. Importing only **stages** changes on this computer: new rows get a dashed outline and a New badge, edits to existing items show as unsaved, and nothing reaches Dash until **Save to Dash** (which now also creates new listings). **Discard** removes staged rows. Staged rows are remembered across restarts like other unsaved changes.
 - **Etsy imports never bring in images** (Etsy doesn't allow hot-linking); add images to those listings separately. Variants are the cartesian product of the VARIATION values; the listing price is used for every variant; Etsy's listing-level quantity is not spread over variants. SKUs are matched to variants by their value (for example `Single Piece` ↔ `1`, `10 Pack` ↔ `10`), never by position; a SKU that can't be placed confidently is left blank and flagged in the preview. Prices keep the file's currency (no conversion). New Etsy listings are created Paused unless you choose Active in the preview.
 - Sign in with DashPay or an identity key. You can also view any shop read-only. The "Sign in with Dash" QR code and **Copy sign-in link** carry DashPay's App Connect link, `dashpay://connect?v=2&n=t&r=…`. Scan it with a DashPay testnet build that handles `dashpay://connect` (11.9.2 or newer).
@@ -31,8 +32,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.14-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.14-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.15-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.15-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -42,7 +43,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.14-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.15-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
@@ -50,6 +51,13 @@ Download from the Releases page. Testnet only. Saving publishes document updates
 ## License
 
 Released under the MIT License, see [LICENSE](LICENSE).
+
+## What's new in v0.1.15-testnet
+
+- **Total Inventory Cost** now sits next to Total Inventory Value in the top bar, in the same style. It is the sum of each row's **Cost × Quantity**, where Cost is exactly the number the Cost column shows (a typed cost, or a linked cost, after Cost Adj; the same cost Margin uses). It counts the same rows as the value: listings and variants marked for deletion are left out, and a row whose quantity comes from a Link adds nothing of its own (its stock is counted on the source row, just as it adds $0 to the value). A row with stock but no cost is not counted (nothing is invented) and the note under the total says how many rows that is; with no costs at all it shows "—". It updates as you edit quantity, cost, Cost Adj, links, deletes and imports. When you filter, the **Shown** block also shows the cost of what is shown.
+- **History screen header.** **Clear** is now centered at the top and the **✕** is in the top-right corner.
+- **Delete individual variants.** Each variant row has a **Delete variant** button (it appears when you hold the cursor over the row). It removes only that variant; the listing and its other variants stay. Like deleting a listing, it is a pending change on this computer until **Save to Dash**: the row is struck through, marked **Variant delete**, has an **Undo** button, drops out of Total Inventory Value and Cost, links and **File → Save As**, and **Discard** reverts it. On Save to Dash the listing is replaced on Dash without that variant: its price, quantity, SKU, weight and image pick are removed together, and option values no other variant uses are dropped. The Save review lists "Delete variant …" and History records "Deleted variant". A listing needs at least one variant, so deleting the **last** remaining variant asks to delete the whole listing instead (or, for a new listing staged by an import, to remove it). On a listing staged by an import, a deleted variant is simply not created on Dash. Local data (link, cost, notes) of a deleted variant moves to the archive file once the shop reloads after the save, like data of deleted listings. A Link that points at a deleted variant's SKU shows a link error.
+- **Link errors are easier to read.** A row whose Link can't work now shows the reason in the Link cell (for example "⚠ duplicate SKU"), and the full explanation is in its tooltip. When two rows share a SKU, both SKU cells are flagged red, because a Link can't point at a SKU that more than one row uses. Listings and variants marked for deletion no longer count as a SKU's owner, so marking the extra listing for deletion clears the error.
 
 ## What's new in v0.1.14-testnet
 
