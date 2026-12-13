@@ -32,8 +32,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.16-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.16-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.17-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.17-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -43,7 +43,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.16-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.17-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
@@ -51,6 +51,16 @@ Download from the Releases page. Testnet only. Saving publishes document updates
 ## License
 
 Released under the MIT License, see [LICENSE](LICENSE).
+
+## What's new in v0.1.17-testnet
+
+- **Total cost for each item with variants.** The parent row of an item with variants now shows the item's total cost in the **Cost** column, the same way it already shows the item's total Value. It is written as **Σ $13.30**, so it is not mistaken for the per-unit cost shown on the variant rows. The total is Cost (after Cost Adj) × Quantity added up over the item's variants, using the same rules as Total Inventory Cost in the top bar:
+  - Variants marked for deletion are left out.
+  - A variant whose quantity comes from a Link adds no cost of its own, because that stock is counted on the source row.
+  - A variant that has stock but no cost is skipped, and the tooltip says how many were skipped.
+  - If none of the item's variants has a cost, the cell shows **—**, never a made-up $0.00.
+
+  The tooltip explains the total. It updates live as you edit costs, quantities, Cost Adj, links and variant deletes. Single-item rows are unchanged: their Cost cell stays the editable cost of one unit. Sorting by **Cost** now orders items with variants by this total, where before they counted as blank and went last. Items with no cost still go last in both directions. **File → Save As…** is unchanged: it still writes each row's own Cost, so re-importing it works as before.
 
 ## What's new in v0.1.16-testnet
 
