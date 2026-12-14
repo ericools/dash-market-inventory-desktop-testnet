@@ -32,8 +32,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.17-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.17-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.18-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.18-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -43,7 +43,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.17-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.18-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
@@ -51,6 +51,17 @@ Download from the Releases page. Testnet only. Saving publishes document updates
 ## License
 
 Released under the MIT License, see [LICENSE](LICENSE).
+
+## What's new in v0.1.18-testnet
+
+- **Saving no longer hangs, and Stop works.** In v0.1.17 a save could get stuck on "waiting for Dash to confirm" when the network connection went quiet, and the **Stop waiting** button did nothing. Now every wait during a save has a time limit (20 seconds for each read or send, and 90 seconds overall for confirmation), and **Stop** takes effect within a fraction of a second. If stopping still takes longer than 6 seconds, a **Stop now (results unknown)** button appears.
+  - A change that was being sent, or was sent but not yet confirmed, shows as **Not confirmed** (never as Failed), because it may still have gone through. Reload to check before saving it again.
+  - Listings that were never sent show as **Skipped**.
+  - Nothing is lost: every change that was not confirmed stays pending in the grid, so you can retry.
+- **Only one copy of the app can run at a time.** Starting the app a second time now just brings the open window to the front. Before, two copies shared one browser profile and could wipe each other's unsaved edits.
+- **Unsaved edits are backed up to a file.** Your pending Dash edits are also written to `~/.local/share/dash-market-inventory/<identity>-<shop>.drafts.json`, next to your local data file. If the app's own storage is ever lost, the edits are restored from this file the next time you open the app, and a notice says so. The file is emptied after a successful save or **Discard**.
+- **Edits are no longer dropped without a word.** If a listing changed on Dash after you made an edit, that edit cannot be applied. The app now tells you how many were affected and saves them to `<identity>-<shop>.set-aside-drafts-<time>.json` in the same folder, so you can re-enter them.
+- **Expand errors button.** A button next to **Expand all** reads **Expand errors (N)**, where N is the number of shown items with variants that contain a red error cell (a link error, a duplicate SKU or an invalid cost). Click it to open exactly those items, and click it again (**Collapse errors**) to close them. It is disabled when there are none.
 
 ## What's new in v0.1.17-testnet
 
