@@ -32,8 +32,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.19-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.19-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.20-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.20-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -43,7 +43,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.19-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.20-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
@@ -51,6 +51,10 @@ Download from the Releases page. Testnet only. Saving publishes document updates
 ## License
 
 Released under the MIT License, see [LICENSE](LICENSE).
+
+## What's new in v0.1.20-testnet
+
+- **Creating new listings on the v12 contract now attaches the required action fee agreement.** The Dash Market v12 contract charges a small moderator action fee (0.0002 tDASH / 20,000,000 credits, scaled by the current epoch's fee multiplier) when creating a new `storeItem`, and Dash Platform rejects creates that do not include an explicit `DocumentActionFeeAgreement`. In v0.1.19, saving newly imported listings failed because that agreement was missing. The app now reads the current epoch's fee multiplier before saving and attaches the contract's action fee agreement automatically when required (and omits it when a contract or action charges no fee).
 
 ## What's new in v0.1.19-testnet
 
