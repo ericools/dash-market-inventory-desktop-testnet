@@ -32,8 +32,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.20-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.20-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.21-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.21-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -43,7 +43,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.20-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.21-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
@@ -51,6 +51,11 @@ Download from the Releases page. Testnet only. Saving publishes document updates
 ## License
 
 Released under the MIT License, see [LICENSE](LICENSE).
+
+## What's new in v0.1.21-testnet
+
+- **New Item button.** A **New Item** button in the top row (next to **Import ▾**) adds a new item by hand, without a CSV file. The form asks whether the item is a single item or has variants. A single item takes a price, quantity, SKU, Cost, Wanted Stock and Notes. An item with variants gets a variant table (variation types such as Color, and one row per variant with its own price, quantity, SKU, Cost, Wanted Stock and Notes), with **+ Add variant** to add rows. New items start **Paused** and show the **New** badge, like listings staged by an import. They are stored on this computer only until you click **Save to Dash**, which creates them on Dash.
+- **Add variant by right-click.** Right-click an item name and choose **Add variant…** to add a variant to that item. On a listing that already has variants, the new variant uses the listing's existing variation types. On a single item, the form asks for a variation type (for example Size) and a name for the item's current version (for example Standard), and the item becomes a listing with variants. A duplicate combination is refused. Added variants are pending edits on this computer only until **Save to Dash**. **Discard** removes new items and added variants.
 
 ## What's new in v0.1.20-testnet
 
