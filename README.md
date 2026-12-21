@@ -2,7 +2,7 @@
 
 Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style inventory editor for Dash Market / Yappr shop owners on Dash Platform **testnet**.
 
-- Grid columns: Status (Active/Paused + delete), Item Name, SKU, Link, Price, Quantity, Value, Cost, Margin, Wanted Stock, Variance, Notes.
+- Grid columns: Status (Active/Paused + delete), Item Name, SKU, Link, Price, Quantity, Value, Cost, Margin, Wanted Stock, Variance, Notes, Section, Category, Subcategory.
 - Click a column header to sort items high → low, and click again for low → high. Variants inside an item always stay in their order on Dash.
 - **Resize columns** by dragging the edge of a header. Double-click an edge to reset that column; **Reset columns** (next to the search boxes) resets all of them. Dragging never sorts. Each column has a minimum width, Status stays leftmost, and your widths are remembered per signed-in user. With the edge focused, the left and right arrow keys resize by 10 px.
 - Items with variants expand and collapse, as in the mobile app.
@@ -32,8 +32,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.21-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.21-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.22-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.22-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -43,7 +43,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.21-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.22-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
@@ -51,6 +51,13 @@ Download from the Releases page. Testnet only. Saving publishes document updates
 ## License
 
 Released under the MIT License, see [LICENSE](LICENSE).
+
+## What's new in v0.1.22-testnet
+
+- **Section, Category and Subcategory columns.** Every item now shows its **Section**, **Category** and **Subcategory** in three new columns after **Notes**. These are fields stored on Dash (both storefront contracts have them), not local CSV columns. You can edit them in the grid on a single item, on the main row of an item with variants, and on new items that are not on Dash yet; variant rows show them blank because they belong to the whole item. Changes are pending until **Save to Dash**, and the Save to Dash review lists them. Before, these values could only be entered on the New Item form.
+- **Save As and import.** **File → Save As…** now writes the Category as shown (including unsaved edits) and adds **Section** and **Subcategory** as the last two columns, so the earlier columns keep their positions. The Dash Market importer reads Section and Subcategory for new items, the same way it reads Category.
+- **Hide and show columns.** Right-click a column header and choose **Remove … column** to hide that column. The **Columns ▾** button on the top row lists every hidden column; click one to add it back, or choose **Show all columns**. Hidden columns are remembered per signed-in user. **Item Name** can't be hidden, so every row stays identifiable.
+- **Bulk edit of selected rows.** Each item row has a checkbox, and the header checkbox selects every shown item. Shift-click selects a range. When rows are selected, a bar on the top row shows how many are selected, with **Activate**, **Deactivate**, **Section…**, **Category…**, **Subcategory…**, **Delete** and **Clear selection**. Bulk changes are pending until **Save to Dash**. **Delete** marks the selected items **Delete pending**, each with its own **Undo**, until Save to Dash, like a single delete; new items that were never on Dash are removed.
 
 ## What's new in v0.1.21-testnet
 
