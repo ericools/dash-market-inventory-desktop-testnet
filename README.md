@@ -2,7 +2,7 @@
 
 Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style inventory editor for Dash Market / Yappr shop owners on Dash Platform **testnet**.
 
-- Grid columns: Status (Active/Paused + delete), Item Name, SKU, Link, Price, Quantity, Value, Cost, Margin, Wanted Stock, Variance, Notes, Section, Category, Subcategory.
+- Grid columns: Status (Active/Paused + delete), Item Name, SKU, Link, Price, Quantity, Value, Cost, Margin, Wanted Stock, Variance, Notes, Section, Category, Subcategory, Image 1. More contract columns (Description, Tags, Image 2 to Image 12, Currency, Weight, Fulfillment, Shipping Zones, Variant Weight, Variant Image, Variation Types, Doc ID, Owner, Store ID, Revision, Created, Updated, Contract) are available from **Columns ▾** and hidden at first; see "What's new in v0.1.23-testnet".
 - Click a column header to sort items high → low, and click again for low → high. Variants inside an item always stay in their order on Dash.
 - **Resize columns** by dragging the edge of a header. Double-click an edge to reset that column; **Reset columns** (next to the search boxes) resets all of them. Dragging never sorts. Each column has a minimum width, Status stays leftmost, and your widths are remembered per signed-in user. With the edge focused, the left and right arrow keys resize by 10 px.
 - Items with variants expand and collapse, as in the mobile app.
@@ -32,8 +32,8 @@ Test builds of **Dash Market Inventory** for x86_64 Linux: a spreadsheet-style i
 **AppImage**
 
 ```
-chmod +x dash-market-inventory-0.1.22-testnet-x86_64.AppImage
-./dash-market-inventory-0.1.22-testnet-x86_64.AppImage
+chmod +x dash-market-inventory-0.1.23-testnet-x86_64.AppImage
+./dash-market-inventory-0.1.23-testnet-x86_64.AppImage
 ```
 
 If it doesn't start:
@@ -43,7 +43,7 @@ If it doesn't start:
 **Debian / Ubuntu**
 
 ```
-sudo apt install ./dash-market-inventory-0.1.22-testnet-amd64.deb
+sudo apt install ./dash-market-inventory-0.1.23-testnet-amd64.deb
 ```
 
 Download from the Releases page. Testnet only. Saving publishes document updates to Dash Platform testnet and uses Platform credits.
@@ -51,6 +51,15 @@ Download from the Releases page. Testnet only. Saving publishes document updates
 ## License
 
 Released under the MIT License, see [LICENSE](LICENSE).
+
+## What's new in v0.1.23-testnet
+
+- **Columns for the other shop contract fields.** The grid now has a column for every field of the shop contract's listing (storeItem), including each image link:
+  - **Images:** **Image 1** to **Image 12**, one column for each of the listing's image links, plus **Variant Image** (which image a variant uses).
+  - **Other listing fields:** **Description**, **Tags**, **Currency**, **Weight (g)**, **Fulfillment**, **Shipping Zones** and **Variant Weight (g)**.
+  - **Read-only:** **Variation Types**, **Doc ID**, **Owner**, **Store ID**, **Revision**, **Created**, **Updated** and **Contract**.
+- **Shown and hidden.** **Image 1** is shown after **Subcategory**. The other new columns start hidden and are listed in **Columns ▾**, so you can add any of them back; right-click a header to remove a column again. Choices are remembered per signed-in user, and columns you had already hidden stay hidden.
+- **Editing.** Description, Tags, Image 1 to Image 12, Currency, Weight, Fulfillment, Shipping Zones, Variant Weight and Variant Image can be edited in the grid. Changes are pending until **Save to Dash**, and the Save to Dash review lists them. Listing-level fields are shown on the item row only; Variant Weight and Variant Image are edited on variant rows. Image links must start with `https://` or `ipfs://`, can't repeat on the same item, and can't leave a gap (fill Image 1 before Image 2, and so on). Removing an image closes the gap and updates the variant image numbers. Etsy imports still never bring in image links.
 
 ## What's new in v0.1.22-testnet
 
